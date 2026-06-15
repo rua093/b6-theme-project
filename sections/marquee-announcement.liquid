@@ -1,0 +1,102 @@
+<div
+  class="marquee-announcement"
+  style="
+    --marquee-background: {{ section.settings.background_color }};
+    --marquee-foreground: {{ section.settings.text_color }};
+  "
+>
+  <div class="marquee-announcement__viewport" aria-label="{{ section.settings.text | escape }}">
+    <div class="marquee-announcement__track" aria-hidden="true">
+      <span class="marquee-announcement__item">{{ section.settings.text | escape }}</span>
+      <span class="marquee-announcement__item">{{ section.settings.text | escape }}</span>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .marquee-announcement {
+    background: var(--marquee-background);
+    color: var(--marquee-foreground);
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .marquee-announcement__viewport {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .marquee-announcement__track {
+    display: inline-flex;
+    align-items: center;
+    gap: 3rem;
+    min-width: max-content;
+    padding: 0.875rem 0;
+    white-space: nowrap;
+    will-change: transform;
+    animation: marquee-announcement-scroll 16s linear infinite;
+  }
+
+  .marquee-announcement__item {
+    flex: 0 0 auto;
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @keyframes marquee-announcement-scroll {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-announcement__track {
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.marquee_announcement",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "Marquee announcement"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:labels.background",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:labels.text_color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.marquee_announcement"
+    },
+    {
+      "name": "t:general.marquee_announcement_compact",
+      "settings": {
+        "text": "New arrivals just landed",
+        "background_color": "#0f172a",
+        "text_color": "#f8fafc"
+      }
+    }
+  ]
+}
+{% endschema %}

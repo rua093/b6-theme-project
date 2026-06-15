@@ -13,6 +13,8 @@
     "column": "Column",
     "content": "Content",
     "custom_section": "Custom section",
+    "marquee_announcement": "Marquee announcement",
+    "marquee_announcement_compact": "Marquee announcement compact",
     "fonts": "Fonts",
     "footer": "Footer",
     "group": "Group",
@@ -47,6 +49,7 @@
     "page_margin": "Page margin",
     "page_width": "Page width",
     "show_payment_icons": "Show payment icons",
+    "text_color": "Text color",
     "text_style": "Text style",
     "text": "Text"
   },
@@ -72,6 +75,6 @@
       "title": "Title",
       "subtitle": "Subtitle",
       "normal": "Normal text"
-    },
+    }
   }
 }
